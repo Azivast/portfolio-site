@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Olle Astré - Batch Match</title>
+<meta name="description" content="I made most of the gameplay programming for Batch Match, a competitive couch party cooking game. My core contribution was the character controller as well as an interface-driven…">
+<meta name="author" content="Olle Astré">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Olle Astré - Batch Match">
+<meta property="og:description" content="I made most of the gameplay programming for Batch Match, a competitive couch party cooking game. My core contribution was the character controller as well as an interface-driven…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/karla-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<div class="page__inner">
+<header class="masthead">
+<a class="wordmark" href="../index.html">Olle Astré</a>
+<nav class="nav" aria-label="Main">
+<a class="nav__link" href="../index.html">Home</a>
+<div class="nav__item">
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="projects-menu" data-dropdown-toggle data-active="true">Projects <span class="nav__chev" aria-hidden="true"></span></button>
+<div class="nav__menu" id="projects-menu">
+<div class="menu-group"><p class="menu-group__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html" aria-current="page">Batch Match</a></div><div class="menu-group"><p class="menu-group__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="menu-group"><p class="menu-group__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+</div>
+</div>
+<a class="nav__link" href="../about.html">About me</a>
+<a class="nav__link" href="../contact.html">Contact</a>
+</nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+<span></span><span></span><span></span>
+<span class="sr-only">Menu</span>
+</button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+<nav aria-label="Mobile">
+<div class="mobile-menu__group"><a href="../index.html">Home</a></div>
+<div class="mobile-menu__group"><p class="mobile-menu__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html" aria-current="page">Batch Match</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+<div class="mobile-menu__group"><a href="../about.html">About me</a><a href="../contact.html">Contact</a></div>
+</nav>
+</div>
+<main id="main">
+<header class="project-head project-shell">
+<div class="project-heading">
+<a class="backlink" href="../index.html#projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg> Projects</a>
+<p class="kicker"><span class="kicker__num">02</span> Larger Project</p>
+<h1>Batch Match</h1>
+</div>
+<div class="project-columns">
+<div class="project-text-col">
+<div class="project-lead"><div class="lede"><p>I made most of the gameplay programming for Batch Match, a competitive couch party cooking game. My core contribution was the character controller as well as an interface-driven architecture that made any object (items, stations, or UI) interactable through a small, predictable system. Players got context-aware targeting and feedback while the other team members got modular components they could wire up in the inspector without writing code. I also integrated FMOD and VFX so interactions felt engaging, and I embedded team logic throughout stations and UI so competitive rules could be enforced.</p></div></div>
+<div class="project-meta"><div class="meta"><div class="meta__grid"><div><p class="meta__label">Tech:</p><ul><li>Unity, C#, Unity Input System, FMOD, VFX Graph, ShaderLab/HLSL</li><li>Repo:<a href="https://github.com/Azivast/Batch-Match" target="_blank" rel="noopener"> Azivast/Batch-Match</a></li><li>Itch: <a href="https://azivast.itch.io/batch-match" target="_blank" rel="noopener">azivast.itch.io/batch-match</a></li></ul></div><div><p class="meta__label">Team</p><ul><li>6 developers (of which 2 programmers)</li><li>8 weeks production</li></ul></div></div></div></div>
+</div>
+<div class="project-media-col">
+<div class="project-hero-media"><figure class="plate"><img src="../assets/img/batch-match-gameplay-1.gif" width="820" height="452" alt="Gameplay clip of a top-down kitchen in Batch Match." loading="eager" fetchpriority="high" decoding="async"></figure></div>
+<div class="project-gallery"><figure class="plate"><img src="../assets/img/batch-match-gameplay-2.gif" width="900" height="503" alt="Closer gameplay clip of a Batch Match kitchen." loading="lazy" decoding="async"></figure><figure class="plate"><img src="../assets/img/batch-match-menu.webp" width="1400" height="782" alt="Batch Match level select screen with three locked panels." loading="lazy" decoding="async"></figure></div>
+</div>
+</div>
+</header>
+<div class="project-body">
+<section class="chapter chapter--text-only project-shell" data-reveal><h2>Workflow</h2><div class="chapter__text"><ul><li>I identified the functionality needed by the character controller and connections to other systems and disciplines.</li><li>When I had mapped the requirements, I divided them into components that I could implement and work on iteratively.</li><li>A large part of the work involved making gameplay-design and game-feel choices, since our team lacked a game designer.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>Movement</h2><div class="chapter__text"><ul><li>The goal was to make a character that felt "snappy" and responsive to control.</li><li>I built prototypes with damping on movement, only damping on rotation, and damping on both movement and rotation. After testing, I settled on no damping on movement (i.e. instant acceleration/deceleration) and minimal damping on rotation. The result was a responsive character that follows the player's inputs without modification while visually providing some smoothing to make movement look fluid.</li><li>I made the controller state-driven, allowing for easy expansion of features such as dashing, getting stunned, etc.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>Interaction</h2><div class="chapter__text"><ul><li>For interactable objects, I made an interact interface that could be quickly implemented on new objects.</li><li>I designed the interaction components to be inspector-friendly, allowing for data and logic to be defined without touching code.</li><li>I made the InteractHandler script using component-based principles.</li><li>By implementing a priority system for interactions, I made interaction predictable even in scenarios where multiple interactable objects are in range.</li><li>I built a drop system using some linear algebra to ensure that objects are dropped without clipping into nearby objects.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>Highlight</h2><div class="chapter__text"><ul><li>To visualize which object the interaction would occur with, I built a highlighting system that could be applied to any interactable object.</li><li>The system was specifically built to handle objects with multiple meshes and materials, since some kitchen appliances were built from multiple parts.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>Impact of my work</h2><div class="chapter__text"><ul><li>Precise and predictable character control that felt skill-based yet looked fluid.</li><li>One interaction framework powers the entire kitchen.</li><li>New content (stations, items, UI panels) is fast to add: implement a tiny interface, plug data in the inspector, and it fits right into the targeting/highlight loop.</li></ul></div></section>
+</div>
+<a class="pager" href="../projects/procedural-voxel-terrain-generation.html">
+<div><span class="pager__label">Next project</span><span class="pager__title">Procedural Voxel Terrain Generation</span></div>
+<span class="pager__arrow" aria-hidden="true">→</span>
+</a>
+</main><footer class="footer">
+<span class="footer__name">Copyright © 2026 - Olle Astré</span>
+<div class="footer__social">
+<ul class="footer__links">
+<li><a href="https://www.linkedin.com/in/olle-astre/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/img/social-linkedin.png" width="80" height="80" alt=""></a></li>
+<li><a href="mailto:olle.astre@tutamail.com" aria-label="Email"><img src="../assets/img/social-email.png" width="80" height="80" alt=""></a></li>
+<li><a href="https://github.com/Azivast" target="_blank" rel="noopener" aria-label="GitHub"><img src="../assets/img/social-github.png" width="80" height="80" alt=""></a></li>
+</ul>
+<span class="footer__credit">Socials icons by <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></span>
+</div>
+</footer>
+</div>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+<form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+<img class="lightbox__img" alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+</dialog>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

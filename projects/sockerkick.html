@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Olle Astré - Sockerkick</title>
+<meta name="description" content="A small networked sports game prototype built using Netcode for GameObjects with Distributed Authority. My work focused on player/session lifecycle, authoritative state sync for…">
+<meta name="author" content="Olle Astré">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Olle Astré - Sockerkick">
+<meta property="og:description" content="A small networked sports game prototype built using Netcode for GameObjects with Distributed Authority. My work focused on player/session lifecycle, authoritative state sync for…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/karla-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<div class="page__inner">
+<header class="masthead">
+<a class="wordmark" href="../index.html">Olle Astré</a>
+<nav class="nav" aria-label="Main">
+<a class="nav__link" href="../index.html">Home</a>
+<div class="nav__item">
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="projects-menu" data-dropdown-toggle data-active="true">Projects <span class="nav__chev" aria-hidden="true"></span></button>
+<div class="nav__menu" id="projects-menu">
+<div class="menu-group"><p class="menu-group__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html">Batch Match</a></div><div class="menu-group"><p class="menu-group__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html" aria-current="page">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="menu-group"><p class="menu-group__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+</div>
+</div>
+<a class="nav__link" href="../about.html">About me</a>
+<a class="nav__link" href="../contact.html">Contact</a>
+</nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+<span></span><span></span><span></span>
+<span class="sr-only">Menu</span>
+</button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+<nav aria-label="Mobile">
+<div class="mobile-menu__group"><a href="../index.html">Home</a></div>
+<div class="mobile-menu__group"><p class="mobile-menu__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html">Batch Match</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html" aria-current="page">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+<div class="mobile-menu__group"><a href="../about.html">About me</a><a href="../contact.html">Contact</a></div>
+</nav>
+</div>
+<main id="main">
+<header class="project-head project-shell">
+<div class="project-heading">
+<a class="backlink" href="../index.html#projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg> Projects</a>
+<p class="kicker"><span class="kicker__num">05</span> Smaller Project</p>
+<h1>Sockerkick</h1>
+</div>
+<div class="project-columns">
+<div class="project-text-col">
+<div class="project-lead"><div class="lede"><p>A small networked sports game prototype built using Netcode for GameObjects with Distributed Authority. My work focused on player/session lifecycle, authoritative state sync for physics, and evaluating performance.</p></div></div>
+<div class="project-meta"><div class="meta"><div class="meta__grid"><div><p class="meta__label">Tech:</p><ul><li>Unity, C#, Netcode for GameObjects, Distributed authority (authority-based logic)</li><li>Repo: <a href="https://github.com/Toarulle/FIS-Sockerkick" target="_blank" rel="noopener">Toarulle/FIS-Sockerkick</a></li></ul></div><div><p class="meta__label">Team</p><ul><li>2 programmers</li><li>About 4 weeks production</li></ul></div></div></div></div>
+</div>
+<div class="project-media-col">
+<div class="project-hero-media"><figure class="plate"><img src="../assets/img/sockerkick-01.webp" width="917" height="544" alt="Sockerkick football pitch with players and a scoreboard." loading="eager" fetchpriority="high" decoding="async"></figure></div>
+
+</div>
+</div>
+</header>
+<div class="project-body">
+<section class="chapter chapter--full-text chapter--below-media project-shell" data-reveal><h2>Session flow</h2><div class="chapter__text"><ul><li>I built the custom lobby and game state flow: join/leave, player and session naming, and a start-game trigger that syncs scene states between clients.</li><li>I made the system that tracks what players belong to what team. I then made the scoreboard and logic that evaluates what team should score when a ball enters a goal (who has authority over the ball, whether it is the same team the goal is assigned to, etc.).</li><li>I also made some improvements to player movement to feel responsive online (e.g., tuning with SmoothDamp and extrapolation).</li></ul></div><div class="chapter__below-media chapter__below-media--session"><figure class="plate"><img src="../assets/img/sockerkick-03.webp" width="438" height="283" alt="Sockerkick title screen with a connect button." loading="lazy" decoding="async"></figure><figure class="plate"><img src="../assets/img/sockerkick-04.webp" width="841" height="472" alt="Sockerkick create and join game screen." loading="lazy" decoding="async"></figure></div></section><section class="chapter chapter--full-text project-shell" data-reveal><h2>Authority and physics</h2><div class="chapter__text"><ul><li>Due to the way distributed authority works, only the "owner" of an object is able to simulate physics and move the object. For all other players, the object behaves as if it were a static or kinematic rigid-body, rather than dynamic. In order for all players to be able to interact with the ball, authority therefore has to be transferred on demand.</li><li>I solved this by adding a slightly larger collider to the ball that transfers authority to a colliding player, allowing the player to apply physics forces to the ball when the actual collision occurs.</li><li>To solve the authority race condition that would naturally occur when multiple players collide with the same ball at the same time, I added a very short cooldown on authority transfer. This made sure that only one player could apply the actual physics calculations at a time, while the delay remained practically imperceptible during actual gameplay.</li></ul></div><div class="chapter__wide chapter__wide--center"><figure class="plate plate--wide"><img src="../assets/img/sockerkick-05.webp" width="1500" height="344" alt="Diagram of authority transfer between players and the ball." loading="lazy" decoding="async"></figure></div></section><section class="chapter chapter--full-text project-shell" data-reveal><h2>Evaluation</h2><div class="chapter__text"><p>I evaluated our implementation by simulating different connection scenarios. We found the implementation usable for playing at home (wired & Wi-Fi) but unsuitable for less stable connections such as mobile networks.</p></div><div class="chapter__wide chapter__wide--scenarios"><div class="scenarios"><figure class="scenario" data-reveal><div class="plate"><img src="../assets/img/sockerkick-cable.gif" width="799" height="450" alt="Sockerkick gameplay clip on a home cable connection." loading="lazy" decoding="async"></div><p class="scenario__label">Scenario Home Cable</p><p class="scenario__stats">Packet Delay (ms): 25<br>Packet Jitter (+ms): 5<br>Packet Loss (%): 0</p></figure><figure class="scenario" data-reveal><div class="plate"><img src="../assets/img/sockerkick-wifi.gif" width="799" height="450" alt="Sockerkick gameplay clip over home broadband Wi-Fi." loading="lazy" decoding="async"></div><p class="scenario__label">Scenario Home Broadband (Wi-Fi)</p><p class="scenario__stats">Packet Delay (ms): 32<br>Packet Jitter (+ms): 12<br>Packet Loss (%): 2</p></figure><figure class="scenario" data-reveal><div class="plate"><img src="../assets/img/sockerkick-congested.gif" width="799" height="450" alt="Sockerkick gameplay clip on a congested network." loading="lazy" decoding="async"></div><p class="scenario__label">Scenario Home Broadband with Congested Network</p><p class="scenario__stats">Packet Delay (ms): 50<br>Packet Jitter (+ms): 50<br>Packet Loss (%): 1</p></figure><figure class="scenario" data-reveal><div class="plate"><img src="../assets/img/sockerkick-mobile.gif" width="799" height="450" alt="Sockerkick gameplay clip on a mobile 4G connection." loading="lazy" decoding="async"></div><p class="scenario__label">Scenario Mobile 4G</p><p class="scenario__stats">Packet Delay (ms): 110<br>Packet Jitter (+ms): 20<br>Packet Loss (%): 4</p></figure></div></div></section>
+</div>
+<a class="pager" href="../projects/optimized-grass-rendering.html">
+<div><span class="pager__label">Next project</span><span class="pager__title">Optimized grass rendering</span></div>
+<span class="pager__arrow" aria-hidden="true">→</span>
+</a>
+</main><footer class="footer">
+<span class="footer__name">Copyright © 2026 - Olle Astré</span>
+<div class="footer__social">
+<ul class="footer__links">
+<li><a href="https://www.linkedin.com/in/olle-astre/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/img/social-linkedin.png" width="80" height="80" alt=""></a></li>
+<li><a href="mailto:olle.astre@tutamail.com" aria-label="Email"><img src="../assets/img/social-email.png" width="80" height="80" alt=""></a></li>
+<li><a href="https://github.com/Azivast" target="_blank" rel="noopener" aria-label="GitHub"><img src="../assets/img/social-github.png" width="80" height="80" alt=""></a></li>
+</ul>
+<span class="footer__credit">Socials icons by <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></span>
+</div>
+</footer>
+</div>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+<form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+<img class="lightbox__img" alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+</dialog>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

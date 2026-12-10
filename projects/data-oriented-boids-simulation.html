@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Olle Astré - Data-oriented Boids simulation</title>
+<meta name="description" content="I made a boids system in Unity DOTS that simulates herd behavior through emergence. I implemented and compared the performance of three approaches: GameObjects, ECS + Jobs, and…">
+<meta name="author" content="Olle Astré">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Olle Astré - Data-oriented Boids simulation">
+<meta property="og:description" content="I made a boids system in Unity DOTS that simulates herd behavior through emergence. I implemented and compared the performance of three approaches: GameObjects, ECS + Jobs, and…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/karla-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<div class="page__inner">
+<header class="masthead">
+<a class="wordmark" href="../index.html">Olle Astré</a>
+<nav class="nav" aria-label="Main">
+<a class="nav__link" href="../index.html">Home</a>
+<div class="nav__item">
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="projects-menu" data-dropdown-toggle data-active="true">Projects <span class="nav__chev" aria-hidden="true"></span></button>
+<div class="nav__menu" id="projects-menu">
+<div class="menu-group"><p class="menu-group__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html">Batch Match</a></div><div class="menu-group"><p class="menu-group__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html" aria-current="page">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="menu-group"><p class="menu-group__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+</div>
+</div>
+<a class="nav__link" href="../about.html">About me</a>
+<a class="nav__link" href="../contact.html">Contact</a>
+</nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+<span></span><span></span><span></span>
+<span class="sr-only">Menu</span>
+</button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+<nav aria-label="Mobile">
+<div class="mobile-menu__group"><a href="../index.html">Home</a></div>
+<div class="mobile-menu__group"><p class="mobile-menu__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html">Batch Match</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html" aria-current="page">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+<div class="mobile-menu__group"><a href="../about.html">About me</a><a href="../contact.html">Contact</a></div>
+</nav>
+</div>
+<main id="main">
+<header class="project-head project-shell">
+<div class="project-heading">
+<a class="backlink" href="../index.html#projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg> Projects</a>
+<p class="kicker"><span class="kicker__num">04</span> Smaller Project</p>
+<h1>Data-oriented Boids simulation</h1>
+</div>
+<div class="project-columns">
+<div class="project-text-col">
+<div class="project-lead"><div class="lede"><p>I made a boids system in Unity DOTS that simulates herd behavior through emergence. I implemented and compared the performance of three approaches: GameObjects, ECS + Jobs, and ECS + Jobs + Burst.</p></div></div>
+<div class="project-meta"><div class="meta"><div class="meta__grid"><div><p class="meta__label">Tech:</p><ul><li>Unity, C#, Data-oriented design, Entity Component System (ECS), Jobs, Burst compiler</li><li>Repo: <a href="https://github.com/Azivast/UnityDOTSproject" target="_blank" rel="noopener">Azivast/UnityDOTSproject</a></li></ul></div><div><p class="meta__label">Team</p><ul><li>Solo project</li><li>About 3 weeks production</li></ul></div></div></div></div>
+</div>
+<div class="project-media-col">
+<div class="project-hero-media"><figure class="plate"><img src="../assets/img/boids-simulation.gif" width="900" height="725" alt="Simulation clip of boids flocking above a grey plane." loading="eager" fetchpriority="high" decoding="async"></figure></div>
+
+</div>
+</div>
+</header>
+<div class="project-body">
+<section class="chapter chapter--text-only project-shell" data-reveal><h2>GameObjects implementation</h2><div class="chapter__text"><ul><li>I first made a boid simulation using a more traditional GameObject-based method and object-oriented programming principles.</li><li>Each boid was made with a MonoBehaviour that contained all data as well as methods to update the boid.</li><li>Each boid was controlled by three forces:<ul class="sublist"><li>Separation: maintain some distance from neighboring boids.</li><li>Alignment: follow the same direction as neighboring boids.</li><li>Cohesion: move towards nearby boids.</li></ul></li><li>Together these three forces make a herd-like behavior emerge when multiple boids are spawned.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>ECS + Jobs</h2><div class="chapter__text"><ul><li>To make the ECS boids, I separated the data and logic. This meant that the data could be more effectively stored in memory in order to minimize cache misses.</li><li>The data was stored in an IComponentData struct.</li><li>The logic was placed in an ISystem class that wasn't associated with any particular boid instance.</li><li>I made use of two separate NativeArrays to store the positions and velocities of all boids. This avoided the problem of one job trying to read the data for a specific boid while another job was writing to the same data. The arrays were populated using a separate parallelized job for each.</li><li>Finally, using the data from the arrays, a single job could update all boids at once using multiple threads.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>ECS + Jobs + Burst</h2><div class="chapter__text"><ul><li>To utilize the Burst compiler, I only had to add the [BurstCompile] attribute to my jobs, since my implementation already used native data types and Burst, and Burst and the Jobs system were designed to work together.</li></ul></div></section><section class="chapter chapter--full-text chapter--stacked-media project-shell" data-reveal><h2>Result</h2><div class="chapter__text"><ul><li>I measured performance in an isolated scene similar to the GIF above.</li></ul></div><div class="chapter__stacked-media"><div class="chapter__stacked-item chapter__stacked-item--graph"><figure class="plate"><img src="../assets/img/boids-chart.webp" width="1200" height="740" alt="Line chart comparing boid simulation time across implementations." loading="lazy" decoding="async"></figure></div><div class="chapter__stacked-item chapter__stacked-item--table"><figure class="plate plate--wide"><img src="../assets/img/boids-table.webp" width="1525" height="232" alt="Table of boid simulation timings." loading="lazy" decoding="async"></figure></div></div></section>
+</div>
+<a class="pager" href="../projects/sockerkick.html">
+<div><span class="pager__label">Next project</span><span class="pager__title">Sockerkick</span></div>
+<span class="pager__arrow" aria-hidden="true">→</span>
+</a>
+</main><footer class="footer">
+<span class="footer__name">Copyright © 2026 - Olle Astré</span>
+<div class="footer__social">
+<ul class="footer__links">
+<li><a href="https://www.linkedin.com/in/olle-astre/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/img/social-linkedin.png" width="80" height="80" alt=""></a></li>
+<li><a href="mailto:olle.astre@tutamail.com" aria-label="Email"><img src="../assets/img/social-email.png" width="80" height="80" alt=""></a></li>
+<li><a href="https://github.com/Azivast" target="_blank" rel="noopener" aria-label="GitHub"><img src="../assets/img/social-github.png" width="80" height="80" alt=""></a></li>
+</ul>
+<span class="footer__credit">Socials icons by <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></span>
+</div>
+</footer>
+</div>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+<form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+<img class="lightbox__img" alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+</dialog>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

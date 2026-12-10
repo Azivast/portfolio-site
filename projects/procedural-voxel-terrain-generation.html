@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Olle Astré - Procedural Voxel Terrain Generation</title>
+<meta name="description" content="As part of a summer course in 2025, I developed a small procedural terrain generator in Godot. I wanted to explore some optimization techniques related to voxel terrain while also…">
+<meta name="author" content="Olle Astré">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Olle Astré - Procedural Voxel Terrain Generation">
+<meta property="og:description" content="As part of a summer course in 2025, I developed a small procedural terrain generator in Godot. I wanted to explore some optimization techniques related to voxel terrain while also…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/karla-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<div class="page__inner">
+<header class="masthead">
+<a class="wordmark" href="../index.html">Olle Astré</a>
+<nav class="nav" aria-label="Main">
+<a class="nav__link" href="../index.html">Home</a>
+<div class="nav__item">
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="projects-menu" data-dropdown-toggle data-active="true">Projects <span class="nav__chev" aria-hidden="true"></span></button>
+<div class="nav__menu" id="projects-menu">
+<div class="menu-group"><p class="menu-group__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html">Batch Match</a></div><div class="menu-group"><p class="menu-group__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html" aria-current="page">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="menu-group"><p class="menu-group__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+</div>
+</div>
+<a class="nav__link" href="../about.html">About me</a>
+<a class="nav__link" href="../contact.html">Contact</a>
+</nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+<span></span><span></span><span></span>
+<span class="sr-only">Menu</span>
+</button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+<nav aria-label="Mobile">
+<div class="mobile-menu__group"><a href="../index.html">Home</a></div>
+<div class="mobile-menu__group"><p class="mobile-menu__label">Larger Projects</p><a href="../projects/missing-picture.html">Missing Picture</a><a href="../projects/batch-match.html">Batch Match</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Smaller Projects</p><a href="../projects/procedural-voxel-terrain-generation.html" aria-current="page">Procedural Voxel Terrain Generation</a><a href="../projects/data-oriented-boids-simulation.html">Data-oriented Boids simulation</a><a href="../projects/sockerkick.html">Sockerkick</a><a href="../projects/optimized-grass-rendering.html">Optimized grass rendering</a></div><div class="mobile-menu__group"><p class="mobile-menu__label">Extras</p><a href="../projects/game-jams.html">Game Jams</a></div>
+<div class="mobile-menu__group"><a href="../about.html">About me</a><a href="../contact.html">Contact</a></div>
+</nav>
+</div>
+<main id="main">
+<header class="project-head project-shell">
+<div class="project-heading">
+<a class="backlink" href="../index.html#projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg> Projects</a>
+<p class="kicker"><span class="kicker__num">03</span> Smaller Project</p>
+<h1>Procedural Voxel Terrain Generation</h1>
+</div>
+<div class="project-columns">
+<div class="project-text-col">
+<div class="project-lead"><div class="lede"><p>As part of a summer course in 2025, I developed a small procedural terrain generator in Godot. I wanted to explore some optimization techniques related to voxel terrain while also increasing my knowledge of Godot.</p></div></div>
+<div class="project-meta"><div class="meta"><div class="meta__grid"><div><p class="meta__label">Tech:</p><ul><li>Godot, C#, Procedural Generation, Optimization</li><li>Repo: <a href="https://github.com/Azivast/VoxelTerrain" target="_blank" rel="noopener">Azivast/VoxelTerrain</a></li></ul></div><div><p class="meta__label">Team</p><ul><li>Solo project</li><li>About 4 weeks production</li></ul></div></div></div></div>
+</div>
+<div class="project-media-col">
+<div class="project-hero-media"><figure class="plate"><img src="../assets/img/voxel-terrain-02.webp" width="1500" height="863" alt="Voxel terrain with green and grey blocks." loading="eager" fetchpriority="high" decoding="async"></figure></div>
+
+</div>
+</div>
+</header>
+<div class="project-body">
+<section class="chapter project-shell" data-reveal><h2>Rendering Voxels</h2><div class="chapter__text"><ul><li>Since there is no native support for working with voxels in Godot 4.4, I first built my own system for rendering voxels. Voxels are defined by VoxelData.cs, containing data such as position, type, and color.</li><li>An array of voxels can then be passed to VoxelMesh.cs, which uses the data to construct vertices, normals, material, etc. to build a traditional polygon mesh. I added a simple culling system where completely occluded voxels are ignored during this step.</li><li>By utilizing Godot’s ArrayMesh, the resulting data is used to build the final mesh, which is displayed in the 3D scene.</li></ul></div><div class="chapter__media"><figure class="plate"><img src="../assets/img/voxel-terrain-03.webp" width="1500" height="946" alt="Godot editor viewport showing a single voxel chunk." loading="lazy" decoding="async"></figure></div></section><section class="chapter chapter--full-text chapter--below-media project-shell" data-reveal><h2>Terrain</h2><div class="chapter__text"><ul><li>I utilized Godot’s FastNoiseLite to decide where voxels should be placed in order to mimic terrain.</li><li>My priority was to learn about technical implementations rather than to create a visually impressive project. Due to the time limit, I therefore settled for very basic visuals (no foliage, trees, etc.).</li></ul></div><div class="chapter__below-media"><figure class="plate"><img src="../assets/img/voxel-terrain-04.webp" width="621" height="462" alt="Bright yellow and green voxel terrain." loading="lazy" decoding="async"></figure><figure class="plate"><img src="../assets/img/voxel-terrain-05.webp" width="872" height="648" alt="Voxel terrain mesh seen from above." loading="lazy" decoding="async"></figure></div></section><section class="chapter project-shell" data-reveal><h2>Chunks</h2><div class="chapter__text"><ul><li>To make the terrain infinite, I made a chunk system which creates and removes chunks on the fly. The transition between different chunks is seamless, since they all utilize the same noise.</li></ul></div><div class="chapter__media"><figure class="plate"><img src="../assets/img/voxel-terrain-06.webp" width="701" height="390" alt="Grey voxel terrain mesh." loading="lazy" decoding="async"></figure></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>Chunk pooling</h2><div class="chapter__text"><ul><li>Instead of creating and destroying chunks, I implemented a pooling system where old out-of-view chunks are regenerated and reused for new chunks. This means that there is no need to allocate more memory once the maximum number of visible chunks has been generated. This greatly reduced any stuttering related to garbage collection.</li></ul></div></section><section class="chapter chapter--text-only project-shell" data-reveal><h2>Multithreading</h2><div class="chapter__text"><ul><li>I did some testing with multithreading, where steps to generate chunk data were distributed over multiple threads. This was more effective, but since each mesh had to be committed and built on the main thread (a restriction in Godot) I found that there was still a lot of time spent just waiting for the main thread to finish up. As such, I opted against multithreading since the performance gain felt too small in proportion to the increased code complexity.</li></ul></div></section><section class="chapter chapter--full-text chapter--below-media project-shell" data-reveal><h2>Level of Detail</h2><div class="chapter__text"><ul><li>I implemented an LOD system for chunks to enable increased view distances. The voxel resolution is decreased the further away a chunk is from the player, meaning distant chunks use fewer polygons while still maintaining the shape of the landscape.</li></ul></div><div class="chapter__below-media chapter__below-media--lod"><figure class="plate"><img src="../assets/img/voxel-terrain-07.webp" width="735" height="656" alt="Green voxel terrain with a visible grid." loading="lazy" decoding="async"></figure><figure class="plate"><img src="../assets/img/voxel-terrain-01.webp" width="1500" height="863" alt="Voxel terrain hill with grass and sky." loading="lazy" decoding="async"></figure></div></section><section class="chapter chapter--full-text chapter--below-media project-shell" data-reveal><h2>Greedy Meshing</h2><div class="chapter__text"><ul><li>Another optimization I implemented was greedy meshing, where adjacent faces of the same voxel type are merged together in order to greatly reduce the polygon count.</li></ul></div><div class="chapter__below-media chapter__below-media--portrait"><figure class="plate plate--portrait"><img src="../assets/img/voxel-terrain-08.webp" width="975" height="1735" alt="Diagram of merged voxel faces used for greedy meshing." loading="lazy" decoding="async"></figure><figure class="plate plate--portrait"><img src="../assets/img/voxel-terrain-09.webp" width="281" height="457" alt="Diagram of a voxel mesh seen from the side." loading="lazy" decoding="async"></figure></div></section>
+</div>
+<a class="pager" href="../projects/data-oriented-boids-simulation.html">
+<div><span class="pager__label">Next project</span><span class="pager__title">Data-oriented Boids simulation</span></div>
+<span class="pager__arrow" aria-hidden="true">→</span>
+</a>
+</main><footer class="footer">
+<span class="footer__name">Copyright © 2026 - Olle Astré</span>
+<div class="footer__social">
+<ul class="footer__links">
+<li><a href="https://www.linkedin.com/in/olle-astre/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/img/social-linkedin.png" width="80" height="80" alt=""></a></li>
+<li><a href="mailto:olle.astre@tutamail.com" aria-label="Email"><img src="../assets/img/social-email.png" width="80" height="80" alt=""></a></li>
+<li><a href="https://github.com/Azivast" target="_blank" rel="noopener" aria-label="GitHub"><img src="../assets/img/social-github.png" width="80" height="80" alt=""></a></li>
+</ul>
+<span class="footer__credit">Socials icons by <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></span>
+</div>
+</footer>
+</div>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+<form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+<img class="lightbox__img" alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+</dialog>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
